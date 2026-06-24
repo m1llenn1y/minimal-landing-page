@@ -725,7 +725,7 @@ p {
     .community__grid {
         display: flex;
         flex-wrap: wrap;
-        gap: 32px;
+        gap: 24px;
         justify-content: center;
         padding-block: 0;
     }
@@ -941,7 +941,7 @@ p {
     }
     .footer__container {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 40px;
         padding: 12px;
     }
     .footer__logo-block {
@@ -963,6 +963,7 @@ p {
         align-items: center;
         flex-wrap: wrap;
         padding: 0; 
+        text-align: center;
     }
     .footer__copyright-bottom {
         display: flex;
@@ -1051,4 +1052,5 @@ p {
     .cta {
         padding-block: 16px;
     }
+    
 }
