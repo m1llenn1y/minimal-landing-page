@@ -644,6 +644,9 @@ p {
 .footer__copyright-bottom {
     display: none;
 }
+.header__burger {
+    display: none;
+}
 
                         /*-- АДАПТИВ --*/
 
@@ -971,6 +974,49 @@ p {
         justify-content: center;
         text-align: center;
     }
+    .header__burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 20px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+    }
+    
+    /* Рисуем три полоски внутри бургера */
+    .header__burger span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-black);
+        transition: all 0.3s ease;
+    }
+
+    /* 💡 Прячем меню по умолчанию на мобилках */
+    .header__menu {
+        display: none; 
+        /* Чтобы меню выезжало красиво, на реальных проектах его позиционируют абсолютно: */
+        /* position: absolute; top: 60px; left: 0; width: 100%; background: white; */
+    }
+
+    /* 💡 КЛАСС-МАГИЯ: когда этот класс добавится через JS, меню откроется! */
+    .header__container.open .header__menu {
+        display: grid; /* Показываем твою крутую грид-сетку */
+    }
+    
+    /* Бонус для перфекциониста: превращаем бургер в крестик при открытии */
+    .header__container.open .header__burger span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+    .header__container.open .header__burger span:nth-child(2) {
+        opacity: 0;
+    }
+    .header__container.open .header__burger span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
 }
 
 @media (max-width: 550px) {
@@ -1053,4 +1099,5 @@ p {
         padding-block: 16px;
     }
     
+
 }
